@@ -47,7 +47,7 @@
     {
       "name": "appse-design",
       "source": { "source": "github", "repo": "appseconnect/appse-design" },
-      "description": "Product Design — reserved"
+      "description": "Product Design — design a feature (UX, then UI) in Paper or Figma and check it against the design system"
     },
     {
       "name": "appse-appdev",

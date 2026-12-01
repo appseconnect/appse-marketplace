@@ -1,7 +1,7 @@
 # design-setup — Initialize the Product Design Environment
 
 First skill in the Design plugin. Clones the handbook repo, creates the **Design
-role workspace file**, validates Figma, and scaffolds design folders.
+role workspace file**, checks the design tool (Paper or Figma), and scaffolds design folders.
 
 Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
 
@@ -17,7 +17,7 @@ Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
 | Specs repo URL | `https://insyncworld@dev.azure.com/insyncworld/APPSeCONNECT-Reimagine/_git/arise-specs` |
 | Setup report | `%USERPROFILE%\repos\arise-workspace\setup\ds-env-{YYYY-MM-DD}.md` |
 | Marketplace path | `%USERPROFILE%\.cursor\plugins\local\appse-marketplace` |
-| Role plugin name | `appse-product` (appse-design is reserved) |
+| Role plugin names | `appse-design` and `appse-product` |
 
 **Workspace roots for Design:** `arise-specs` only.
 
@@ -58,7 +58,16 @@ Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
 
 ### Step 3 — Validate Design Tooling (MCP)
 
-- **Figma** — confirm auth. Failure → warn, link connector settings.
+Check the tool the team uses, not every tool. Read `arise-specs/.appse/skills-config.yaml` → `design.tool`.
+
+| `design.tool` | Check | Not connected |
+|---|---|---|
+| `paper` | Paper MCP — `get_basic_info` returns the open file | Warn: "Open the Paper desktop app with a file open. Not installed → get it from paper.design, then turn on its MCP server for your AI tool." |
+| `figma` | Figma MCP — `whoami` returns the signed-in user | Warn, link connector settings |
+| empty, or no `design` block | Check both. Report which are connected | Say: "arise-specs does not say which design tool the team uses yet. `/ds-design` asks once and saves it." |
+
+A tool that is not connected is a warning, never a stop — the rest of setup goes on.
+Never write the `design` block here; `/ds-design` does that, after asking.
 
 ### Step 4 — Confirm Brand Standards
 
@@ -87,16 +96,17 @@ Save `setup/ds-env-{YYYY-MM-DD}.md`:
 > - Downloaded the handbook, `arise-specs`, where the plans and design notes live.
 > - Made you a workspace file and opened it. Open `ds-workspace.code-workspace` from
 >   now on.
-> - Connected to Figma: {connected / not connected, and why}.
+> - The team's design tool: {Paper · Figma · not set yet} — {connected / not connected, and why}.
 > - Found the brand guidelines: {yes, at {path} / not yet — worth adding}.
 > - Created the design folders. Nothing of yours was overwritten.
 >
 > I saved a note of all this at `{report-path}`.
 >
-> **Where to start.** The design skills of your own are still being built. For now,
-> the most useful thing you can do is pair with a product manager on understanding
-> users → `/pm-research`. Designers usually spot things in that work that
-> nobody else does."
+> **Where to start.**
+> - Design a feature → `/ds-design {epic}/{feature}`. It works out the flow first, then
+>   draws the screens in {Paper · Figma}.
+> - Check a design before anyone builds from it → `/ds-review {epic}/{feature}`.
+> - Pair with a product manager on understanding users → `/pm-research`."
 
 ---
 

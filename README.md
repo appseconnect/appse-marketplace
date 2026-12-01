@@ -30,7 +30,7 @@ Both manifests list the same plugins and stay in sync.
 | `appse-architecture` | [appse-architecture](https://github.com/appseconnect/appse-architecture) | Architecture — baseline, decisions, Gate 1 (architects; owners save) |
 | `appse-quality`     | [appse-quality](https://github.com/appseconnect/appse-quality)         | QA skills — test, deploy, E2E, review                    |
 | `appse-devops`      | [appse-devops](https://github.com/appseconnect/appse-devops)           | DevOps skills — deploy spec, build/publish, K8s          |
-| `appse-design`      | [appse-design](https://github.com/appseconnect/appse-design)           | Product Design — reserved                                |
+| `appse-design`      | [appse-design](https://github.com/appseconnect/appse-design)           | Product Design — design a feature in Paper or Figma, check it against the design system |
 | `appse-appdev`      | [appse-appdev](https://github.com/appseconnect/appse-appdev)           | App development — create apps (connectors): actions, triggers, tools |
 
 
@@ -58,7 +58,7 @@ marketplace ships one **`{role}-setup`** skill per role: it asks your AI tool, i
 | `appse-architecture` | **3**         | `arch-design`, `arch-decision`, `arch-review` |
 | `appse-devops`      | **4**          | `ops-deploy` = post–Gate 4 Kubernetes or Compose files; not daily dev; `ops-cost-review` = monthly Azure FinOps |
 | `appse-quality`     | **6**          | Includes `qa-env`                                |
-| `appse-design`      | **0**          | Reserved — setup is `design-setup` in the marketplace |
+| `appse-design`      | **2**          | `ds-design` (UX, then UI in Paper or Figma), `ds-review` (read-only design check) — setup is `design-setup` in the marketplace |
 | `appse-appdev`      | **5**          | `app-create`/`app-action`/`app-trigger`/`app-tools`/`app-pr-review` — setup is `app-setup` in the marketplace |
 
 
@@ -107,14 +107,16 @@ in the Feature doc, never as their own doc or branch.
 
 ### Product Designer
 
-Run `/design-setup` — it installs `appse-core` + `appse-product` so you can pair on `/pm-research`. `appse-design` skills are reserved for a later release.
+Run `/design-setup` — it installs `appse-core` + `appse-design` + `appse-product` (for `/pm-research`). The design tool is Paper or Figma, set once in `arise-specs/.appse/skills-config.yaml` → `design.tool`.
 
 ```text
-/design-setup                  bootstrap design env (Figma, brand)
+/design-setup                  bootstrap design env (Paper or Figma, brand)
    │
    pairs on /pm-research   research plan + synthesis
    │
-   (ds-* working skills reserved — flows, wireframes, design-system, handoff)
+   /ds-design      flow, screens and states for one feature → drawn in Paper or Figma + design note
+   │
+   /ds-review      read-only check: feature coverage, states, design system, accessibility → dated review
 ```
 
 ### App Developer
@@ -295,7 +297,7 @@ Restart Cursor (`Developer: Reload Window`), then run your role setup skill and 
 | Role | Setup skill | Installs from manifest | Then runs |
 |------|-------------|------------------------|-----------|
 | Product Manager | `/pm-setup` | `appse-core` + `appse-product` | `pm-setup` |
-| Product Designer | `/design-setup` | `appse-core` + `appse-product` | `design-setup` |
+| Product Designer | `/design-setup` | `appse-core` + `appse-design` + `appse-product` | `design-setup` |
 | Product Engineer | `/eng-setup` | `appse-core` + `appse-engineering` | `eng-setup` |
 | Architect | `/arch-setup` | `appse-core` + `appse-architecture` | `arch-setup` |
 | Quality Engineer | `/qa-setup` | `appse-core` + `appse-quality` | `qa-setup` |
@@ -324,7 +326,7 @@ git -C "$root\appse-product" pull origin main   # swap for your role plugin
 | Role | Role plugin to pull |
 |------|---------------------|
 | Product Manager | `appse-product` |
-| Product Designer | `appse-product` |
+| Product Designer | `appse-design` and `appse-product` |
 | Product Engineer | `appse-engineering` |
 | Architect | `appse-architecture` |
 | Quality Engineer | `appse-quality` |
