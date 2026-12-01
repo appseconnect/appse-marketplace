@@ -18,12 +18,12 @@ Shared by the `{role}-setup` skills (Step 0) when **AI tool = Cursor**. **No sym
 
 ## Role → plugins to install
 
-Every role needs **`appse-core`** plus one role plugin:
+Every role needs **`appse-core`** plus its role plugin (the Product Designer has two):
 
 | Setup skill | Role plugin |
 |-------------|-------------|
 | `pm-setup` | `appse-product` |
-| `design-setup` | `appse-product` *(appse-design reserved)* |
+| `design-setup` | `appse-design` + `appse-product` *(for `/pm-research`)* |
 | `eng-setup` | `appse-engineering` |
 | `arch-setup` | `appse-architecture` |
 | `qa-setup` | `appse-quality` |
@@ -142,7 +142,7 @@ git -C "$root\appse-product" pull origin main
 | Role | Third repo to pull |
 |------|-------------------|
 | Product Manager | `appse-product` |
-| Product Designer | `appse-product` |
+| Product Designer | `appse-design` and `appse-product` |
 | Product Engineer | `appse-engineering` |
 | Architect | `appse-architecture` |
 | Quality Engineer | `appse-quality` |

@@ -18,12 +18,12 @@ Record the choice for the setup report. Branch to the matching install path belo
 
 ## Role → plugins to install
 
-Every role needs **`appse-core`** plus one role plugin:
+Every role needs **`appse-core`** plus its role plugin (the Product Designer has two):
 
 | Setup skill | Role plugin |
 |-------------|-------------|
 | `pm-setup` | `appse-product` |
-| `design-setup` | `appse-product` *(appse-design reserved)* |
+| `design-setup` | `appse-design` + `appse-product` *(for `/pm-research`)* |
 | `eng-setup` | `appse-engineering` |
 | `arch-setup` | `appse-architecture` |
 | `qa-setup` | `appse-quality` |
@@ -31,7 +31,7 @@ Every role needs **`appse-core`** plus one role plugin:
 
 A senior developer who also reviews architecture runs both `eng-setup` and `arch-setup`.
 
-Replace `{role-plugin}` below with the role plugin name from the table.
+Replace `{role-plugin}` below with the role plugin name from the table. Two names in the row → do the step once for each.
 
 ---
 
