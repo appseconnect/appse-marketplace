@@ -30,7 +30,7 @@ Both manifests list the same plugins and stay in sync.
 | `appse-architecture` | [appse-architecture](https://github.com/appseconnect/appse-architecture) | Architecture — baseline, decisions, Gate 1 (architects; owners save) |
 | `appse-quality`     | [appse-quality](https://github.com/appseconnect/appse-quality)         | QA skills — test, deploy, E2E, review                    |
 | `appse-devops`      | [appse-devops](https://github.com/appseconnect/appse-devops)           | DevOps skills — deploy spec, build/publish, K8s          |
-| `appse-design`      | [appse-design](https://github.com/appseconnect/appse-design)           | Product Design — design a feature in Paper or Figma, check it against the design system |
+| `appse-design`      | [appse-design](https://github.com/appseconnect/appse-design)           | Product Design — design a feature in Paper or Figma, check it against the design system, build it as a clickable prototype with mock data |
 | `appse-appdev`      | [appse-appdev](https://github.com/appseconnect/appse-appdev)           | App development — create apps (connectors): actions, triggers, tools |
 
 
@@ -58,7 +58,7 @@ marketplace ships one **`{role}-setup`** skill per role: it asks your AI tool, i
 | `appse-architecture` | **3**         | `arch-design`, `arch-decision`, `arch-review` |
 | `appse-devops`      | **4**          | `ops-deploy` = post–Gate 4 Kubernetes or Compose files; not daily dev; `ops-cost-review` = monthly Azure FinOps |
 | `appse-quality`     | **6**          | Includes `qa-env`                                |
-| `appse-design`      | **2**          | `ds-design` (UX, then UI in Paper or Figma), `ds-review` (read-only design check) — setup is `design-setup` in the marketplace |
+| `appse-design`      | **4**          | `ds-design` (UX, then UI in Paper or Figma), `ds-review` (read-only design check), `ds-prototype-init` (set up the team's prototype project), `ds-prototype` (build a design as a clickable Next.js prototype with mock data) — setup is `design-setup` in the marketplace |
 | `appse-appdev`      | **5**          | `app-create`/`app-action`/`app-trigger`/`app-tools`/`app-pr-review` — setup is `app-setup` in the marketplace |
 
 
@@ -107,7 +107,7 @@ in the Feature doc, never as their own doc or branch.
 
 ### Product Designer
 
-Run `/design-setup` — it installs `appse-core` + `appse-design` + `appse-product` (for `/pm-research`). The design tool is Paper or Figma, set once in `arise-specs/.appse/skills-config.yaml` → `design.tool`.
+Run `/design-setup` — it installs `appse-core` + `appse-design` + `appse-product` (for `/pm-research`). The design tool is Paper or Figma, set once in `arise-specs/.appse/skills-config.yaml` → `design.tool`. The prototype project is named in the same file → `prototype.repo`.
 
 ```text
 /design-setup                  bootstrap design env (Paper or Figma, brand)
@@ -117,6 +117,10 @@ Run `/design-setup` — it installs `appse-core` + `appse-design` + `appse-produ
    /ds-design      flow, screens and states for one feature → drawn in Paper or Figma + design note
    │
    /ds-review      read-only check: feature coverage, states, design system, accessibility → dated review
+   │
+   /ds-prototype-init   once per team: use the prototype project you have, or create a new one
+   │
+   /ds-prototype   build the designed feature as a clickable Next.js prototype with mock data → prototype note
 ```
 
 ### App Developer
