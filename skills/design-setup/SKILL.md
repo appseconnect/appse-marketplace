@@ -1,7 +1,7 @@
 ---
 name: design-setup
 description: >
-  One-step setup for the Product Designer on appse ai. Installs appse-core, appse-design (ds-design, ds-review) and appse-product (for /pm-research) for your AI tool
+  One-step setup for the Product Designer on appse ai. Installs appse-core, appse-design (ds-design, ds-review, ds-prototype-init, ds-prototype) and appse-product (for /pm-research) for your AI tool
   (Cursor, Claude Code, or Claude with VS Code), then sets up the workspace — clones
   arise-specs, creates ds-workspace.code-workspace and checks your design tool (Paper or Figma MCP — whichever arise-specs says the team uses).
   Run once per machine; run again any time to re-check a broken setup — it skips what is
@@ -17,7 +17,7 @@ Entry skill from [appse-marketplace](https://github.com/appseconnect/appse-marke
 
 `appse-core` + `appse-design` + `appse-product`
 
-- `appse-design` — `/ds-design` (design a feature) and `/ds-review` (check a design).
+- `appse-design` — `/ds-design` (design a feature), `/ds-review` (check a design), `/ds-prototype-init` (set up the team's prototype project) and `/ds-prototype` (build a design as a clickable prototype with mock data).
 - `appse-product` — designers pair on `/pm-research` and run the feasibility "design check" in `/pm-feature`.
 
 ## Workflow

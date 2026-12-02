@@ -106,6 +106,8 @@ Save `setup/ds-env-{YYYY-MM-DD}.md`:
 > - Design a feature → `/ds-design {epic}/{feature}`. It works out the flow first, then
 >   draws the screens in {Paper · Figma}.
 > - Check a design before anyone builds from it → `/ds-review {epic}/{feature}`.
+> - Build a design as a clickable prototype with mock data → `/ds-prototype {epic}/{feature}`.
+>   Set up the prototype project once first → `/ds-prototype-init`.
 > - Pair with a product manager on understanding users → `/pm-research`."
 
 ---
