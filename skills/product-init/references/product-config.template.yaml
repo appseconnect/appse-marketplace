@@ -1,0 +1,39 @@
+# {product-name} — skills configuration
+# Lives at {specs-repo}/.appse/skills-config.yaml — outside handbook/, so the docs site never publishes it.
+# Skills read this file; change the values here instead of editing a skill.
+# Never put passwords, API keys, tokens or a person's email in this file.
+
+product:
+  name: "{product-name}"            # as customers see it, e.g. "appse kova"
+  slug: "{slug}"                    # short name used in repo, folder and branch names, e.g. "kova"
+  workspace: "{slug}-workspace"     # folder the repos are downloaded into, inside the user's repos folder
+  branch_prefix: "{branch-prefix}"  # first part of every feature branch, e.g. "appsekova"
+  repos:                            # the product's four repos. url "" = not created yet
+    code:                           # the product's source code
+      name: "{code-repo}"
+      url: "{code-url}"
+    specs:                          # the handbook and these settings
+      name: "{specs-repo}"
+      url: "{specs-url}"
+    docs:                           # the documentation customers read
+      name: "{docs-repo}"
+      url: "{docs-url}"
+    e2e:                            # the end-to-end (Playwright) test suite
+      name: "{e2e-repo}"
+      url: "{e2e-url}"
+  board:                            # where the product's work items live. All "" = no board connected
+    provider: "azure-devops"
+    organization: "{board-organization}"
+    project: "{board-project}"
+    area_path: "{board-area-path}"
+  tickets:
+    zoho_department: "{zoho-department}"   # Zoho Desk department for this product's tickets. "" = not set
+  set_on: "{YYYY-MM-DD}"            # written by product-init
+  set_by: "{role}"                  # role name, e.g. "Product Lead" — no emails
+
+# The blocks below are added later by the skills that own them:
+#   planning_hub  → /pm-plan            (template in appse-product)
+#   branches      → /worktree-start     (template in appse-core)
+#   design        → /ds-design          (template in appse-design)
+#   prototype     → /ds-prototype-init  (template in appse-design)
+#   architecture  → arch-* skills

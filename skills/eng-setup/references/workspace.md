@@ -90,9 +90,8 @@ Idempotent:
 ```
 handbook/engineering/
 ├── architecture/   (overview, stack, patterns, decisions/, reviews/, system-design/)
-├── specs/          ({epic}/{feature}/ — spec.md, reviews/, tests/; created per feature)
+├── specs/          ({epic}/{feature}/ — spec.md, plan.md, reviews/, tests/; created per feature)
 └── deployments/env/
-plan/               (eng-dev plans — at arise-specs repo root)
 ```
 
 `feature-branch-mapping.json` is **not** scaffolded. It is an optional record that
