@@ -48,6 +48,27 @@ marketplace ships one **`{role}-setup`** skill per role: it asks your AI tool, i
 | DevOps Engineer | `/ops-setup` |
 | App Developer | `/app-setup` |
 
+### Starting a new product line
+
+`/product-init` sets up **one product**, where `/{role}-setup` sets up **one person**.
+The product owner runs it once, before anyone runs a role setup for the new product.
+
+It asks for the product name and its four repos, checks each one can be reached, sets
+up the specs repo and writes `{slug}-workspace.code-workspace`. It never creates a repo
+or a board project on the server.
+
+| Repo | Holds | Default name |
+|------|-------|--------------|
+| `code` | The product's source code | `{slug}` |
+| `specs` | Handbook + `.appse/skills-config.yaml` (the `product` block) | `{slug}-specs` |
+| `docs` | The documentation customers read | `{slug}-docs` |
+| `e2e` | The end-to-end (Playwright) test suite | `{slug}-e2e` |
+
+**Known limit:** the role and pipeline skills do not read the `product` block yet —
+they still use the first product's repo names (`arise`, `arise-specs`, `arise-e2e`).
+`product-init` prepares the environment; the skills must be updated before a team can
+run the pipeline on a second product.
+
 ## Skill availability
 
 

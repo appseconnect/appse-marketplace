@@ -14,7 +14,8 @@
         "./skills/arch-setup",
         "./skills/qa-setup",
         "./skills/ops-setup",
-        "./skills/app-setup"
+        "./skills/app-setup",
+        "./skills/product-init"
       ]
     },
     {
