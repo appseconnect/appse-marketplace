@@ -203,11 +203,13 @@ repo, specs first, relative paths, `"name"` = repo name:
 This is the all-repos file for the person setting the product up. Role workspace files
 (`pm-workspace.code-workspace`, …) are still written by each `{role}-setup`.
 
-### Step 9 — Save to the server (separate yes)
+### Step 9 — Save to the server (the person does it)
 
-Show what changed in each repo (`git status --short`), then ask:
+**Never run `git commit` or `git push`, and never ask "shall I save them?".** Show what
+changed in each repo (`git status --short`), then give the commands:
 
-> "The files are on your machine only. Shall I save them to the server?
+> "The files are on your machine only. I do not save anything to the server — run the
+> commands below yourself, repo by repo.
 >
 > - `kova-specs` and `kova-docs` were empty, so this becomes their first version on
 >   `main`.
@@ -215,11 +217,13 @@ Show what changed in each repo (`git status --short`), then ask:
 >   `appsekova/setup/product-init`. Someone on the team reviews it before it joins
 >   `main`."
 
-Yes → commit (`chore: set up {product name} with product-init`) and push, repo by
-repo. Report each one. A push that fails stops that repo only. No → leave everything
+Then list, per repo, the exact commands — `git -C <repo> add -A`,
+`git -C <repo> commit -m "chore: set up {product name} with product-init"`, and
+`git -C <repo> push -u origin {branch}:refs/heads/{branch}`. Leave everything
 uncommitted and say so in the report.
 
-Never push to `main` of a repo that already had content. Never force-push.
+Never suggest a push to `main` of a repo that already had content. Never suggest a
+force-push.
 
 ### Step 10 — Report
 
@@ -263,7 +267,7 @@ the Step 10 report with:
 - [ ] `{specs}/.appse/skills-config.yaml` has a `product` block with no unfilled `{placeholders}`.
 - [ ] The specs repo has the handbook layout from `references/repo-scaffold.md`.
 - [ ] No existing file was overwritten, and no repo or board project was created on the server.
-- [ ] Nothing was pushed without a separate yes.
+- [ ] Nothing was committed or pushed by the skill — the person was given the commands.
 - [ ] `{slug}-workspace.code-workspace` exists and the report is saved.
 
 ## Output Rules

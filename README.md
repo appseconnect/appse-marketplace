@@ -429,13 +429,14 @@ makes any branch name parse unambiguously back into its tier.
 
 **How many tiers is your choice, and `worktree-start` asks.** It checks origin first.
 Feature branch already there → it says who else is on the feature and asks whether you
-want your own branch off it. Not there → it creates the feature branch and offers to
-push it, so the rest of the team can pick it up. Two tiers (feature + user branch) is
+want your own branch off it. Not there → it creates the feature branch and gives you the
+command to push it, so the rest of the team can pick it up. Two tiers (feature + user branch) is
 the usual answer; one tier — the feature branch alone, worked on directly — suits solo,
 short-lived, or documentation-only changes. Pass `tiers=1` or `tiers=2` to skip the
 question in a scripted run.
 
-Each push is its own separate yes, and nothing is ever pushed to `main`.
+No skill commits or pushes — it suggests the command and you run it. No suggested push
+ever targets `main`.
 
 PR at `eng-pr` is always **exactly one tier up**, derived from the branch name, never
 read from a file: user → feature → EPIC → `main`. That last hop is the
