@@ -65,7 +65,7 @@ Run in the **Cursor integrated terminal**. Full procedure: `marketplace-plugin-i
 ### Open workspace (Cursor)
 
 ```powershell
-cursor "$env:USERPROFILE\repos\arise-workspace\{role}-workspace.code-workspace"
+cursor "$env:USERPROFILE\repos\arise-workspace\arise-workspace.code-workspace"
 ```
 
 ---
@@ -105,10 +105,10 @@ Confirm **`appse-core`** and **`{role-plugin}`** are listed. Also verify in chat
 
 ### Open workspace (Claude Code)
 
-Open the role workspace file manually or via VS Code if installed:
+Open the workspace file manually or via VS Code if installed:
 
 ```powershell
-code "$env:USERPROFILE\repos\arise-workspace\{role}-workspace.code-workspace"
+code "$env:USERPROFILE\repos\arise-workspace\arise-workspace.code-workspace"
 ```
 
 If `code` is unavailable, instruct the engineer to open the `.code-workspace` file from their file manager.
@@ -149,12 +149,12 @@ Confirm **`appse-core`** and **`{role-plugin}`** are listed.
 
 ### Open workspace (VS Code)
 
-**File → Open Workspace from File…** → select `{role}-workspace.code-workspace` under `%USERPROFILE%\repos\arise-workspace\`.
+**File → Open Workspace from File…** → select `arise-workspace.code-workspace` under `%USERPROFILE%\repos\arise-workspace\`.
 
 Or from terminal:
 
 ```powershell
-code "$env:USERPROFILE\repos\arise-workspace\{role}-workspace.code-workspace"
+code "$env:USERPROFILE\repos\arise-workspace\arise-workspace.code-workspace"
 ```
 
 ### Reload

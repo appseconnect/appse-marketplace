@@ -4,7 +4,7 @@ description: >
   One-step setup for the Architect (and senior developers who review architecture) on
   appse ai. Installs appse-core and appse-architecture for your AI tool (Cursor, Claude
   Code, or Claude with VS Code), then sets up the workspace — clones arise and arise-specs,
-  creates arch-workspace.code-workspace, checks you can push to arise-specs and whether you
+  adds them to arise-workspace.code-workspace, checks you can push to arise-specs and whether you
   are an architecture owner. Run once per machine; run again to re-check. Trigger on
   "setup architecture", "init architecture", "arch-setup", "install arch plugins", or
   "get my architect environment ready".

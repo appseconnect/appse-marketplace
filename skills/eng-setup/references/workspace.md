@@ -1,7 +1,7 @@
 # eng-setup — Initialize the Engineering Environment
 
-First skill in the Engineering plugin. Clones code + handbook repos, creates the
-**Engineering role workspace file**, scaffolds folders, and validates toolchain.
+First skill in the Engineering plugin. Clones code + handbook repos, adds them to the
+**shared workspace file** (`arise-workspace.code-workspace`), scaffolds folders, and validates toolchain.
 
 Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
 
@@ -12,7 +12,7 @@ Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
 | Constant | Value |
 |----------|-------|
 | Workspace root | `%USERPROFILE%\repos\arise-workspace` |
-| Workspace file | `%USERPROFILE%\repos\arise-workspace\eng-workspace.code-workspace` |
+| Workspace file | `%USERPROFILE%\repos\arise-workspace\arise-workspace.code-workspace` |
 | Specs clone target | `%USERPROFILE%\repos\arise-workspace\arise-specs` |
 | Code clone target | `%USERPROFILE%\repos\arise-workspace\arise` |
 | Specs repo URL | `https://insyncworld@dev.azure.com/insyncworld/APPSeCONNECT-Reimagine/_git/arise-specs` |
@@ -21,7 +21,7 @@ Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
 | Marketplace path | `%USERPROFILE%\.cursor\plugins\local\appse-marketplace` |
 | Role plugin name | `appse-engineering` |
 
-**Workspace roots for Engineering:** `arise-specs`, `arise`.
+**Repos Engineering adds to the workspace:** `arise-specs`, `arise`.
 
 ---
 
@@ -45,7 +45,9 @@ Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
 
    External clones are OK — reference their paths in the workspace file.
 
-3. **Write `eng-workspace.code-workspace`** (Engineering role only):
+3. **Add the Engineering repos to `arise-workspace.code-workspace`** — follow **Writing the workspace file** in
+   `conventions/workspace.md`. Engineering adds `arise-specs` and `arise`. Add only what is missing; never remove or
+   change a folder that is already there. No file yet → create it with these folders:
 
    ```json
    {
@@ -59,9 +61,9 @@ Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
 
 4. **Open workspace** — branch by AI tool:
 
-   **Cursor:** `cursor "$env:USERPROFILE\repos\arise-workspace\eng-workspace.code-workspace"`
+   **Cursor:** `cursor "$env:USERPROFILE\repos\arise-workspace\arise-workspace.code-workspace"`
 
-   **Claude with VS Code:** **File → Open Workspace from File…** or `code "...eng-workspace.code-workspace"`
+   **Claude with VS Code:** **File → Open Workspace from File…** or `code "...arise-workspace.code-workspace"`
 
    **Claude Code:** open workspace file via `code` or manually.
 
@@ -107,8 +109,8 @@ Save `setup/eng-env-{YYYY-MM-DD}.md`:
 >
 > - Downloaded both repos: `arise` — the product code — and `arise-specs`, the
 >   handbook where the plans and specs live.
-> - Made you a workspace file and opened it. From now on, open
->   `eng-workspace.code-workspace` and both repos will be there together.
+> - {Made you a workspace file / Added both repos to your workspace file} and opened it. From now on, open
+>   `arise-workspace.code-workspace` and both repos will be there together.
 > - Checked your tools: .NET, Node, pnpm, git and Docker are {all there / mostly
 >   there — {what is missing and how to get it}}.
 > - Connected to Azure DevOps: {connected / not connected, and why}.
@@ -129,7 +131,7 @@ Save `setup/eng-env-{YYYY-MM-DD}.md`:
 ## What "done" looks like
 
 - [ ] The engineering tools are installed and your app can see them.
-- [ ] `eng-workspace.code-workspace` exists and is open.
+- [ ] `arise-workspace.code-workspace` exists and is open.
 - [ ] Both `arise` and `arise-specs` are downloaded and in the workspace.
 - [ ] Your tools have been checked, and you have been told about anything missing.
 - [ ] A note of the setup is saved.
@@ -140,6 +142,6 @@ Save `setup/eng-env-{YYYY-MM-DD}.md`:
 
 - Everything the user reads is plain English — `conventions/plain-english.md` (appse-core)
 - Safe to run again — only create what is missing, and always ask before downloading
-- Never merge Engineering folders into another role's workspace file
+- Only add Engineering repos to `arise-workspace.code-workspace` — never remove or change a folder another role added
 - If Docker is not running, say so plainly and say what it is needed for — it is not
   needed today, but it will be

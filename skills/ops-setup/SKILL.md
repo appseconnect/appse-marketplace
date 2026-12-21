@@ -3,7 +3,7 @@ name: ops-setup
 description: >
   One-step setup for the DevOps Engineer on appse ai. Installs appse-core and appse-devops for your AI tool
   (Cursor, Claude Code, or Claude with VS Code), then sets up the workspace — clones
-  arise and arise-specs, creates ops-workspace.code-workspace and checks your tools (Docker, kubectl, Azure CLI, ACR, Key Vault).
+  arise and arise-specs, adds them to arise-workspace.code-workspace and checks your tools (Docker, kubectl, Azure CLI, ACR, Key Vault).
   Run once per machine; run again any time to re-check a broken setup — it skips what is
   already done. Trigger on "setup devops", "init devops", "set up ops environment", "check my ops setup", "ops-setup", "install ops plugins", or
   "get my environment ready".

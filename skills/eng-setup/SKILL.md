@@ -3,7 +3,7 @@ name: eng-setup
 description: >
   One-step setup for the Product Engineer on appse ai. Installs appse-core and appse-engineering for your AI tool
   (Cursor, Claude Code, or Claude with VS Code), then sets up the workspace — clones
-  arise and arise-specs, creates eng-workspace.code-workspace and checks your tools (.NET 8, Node/pnpm, Docker, Azure DevOps MCP).
+  arise and arise-specs, adds them to arise-workspace.code-workspace and checks your tools (.NET 8, Node/pnpm, Docker, Azure DevOps MCP).
   Run once per machine; run again any time to re-check a broken setup — it skips what is
   already done. Trigger on "setup engineering", "init engineering", "set up dev environment", "check my dev setup", "eng-setup", "install eng plugins", or
   "get my environment ready".

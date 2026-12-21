@@ -390,22 +390,23 @@ Handbook layout in `arise-specs`:
 
 Canonical table: `appse-core/conventions/paths.md`.
 
-## Role workspaces
+## One workspace, repos by role
 
-Each `{role}-setup` skill creates a **role-specific** multi-root workspace file under
-`%USERPROFILE%\repos\arise-workspace\`. Clones live in the same parent folder;
-workspace files are not shared across roles.
+Every `{role}-setup` skill uses **one** multi-root workspace file,
+`arise-workspace.code-workspace`, under `%USERPROFILE%\repos\arise-workspace\`. Each setup
+adds only its own role's repos to it and never removes a folder another role added, so
+someone with two roles gets both sets of repos in the one file.
 
 
 | Role        | Setup      | Workspace file                 | Repos                      |
 | ----------- | ---------- | ------------------------------ | -------------------------- |
-| PM          | `pm-setup`  | `pm-workspace.code-workspace`  | `arise-specs`              |
-| Design      | `design-setup`  | `ds-workspace.code-workspace`  | `arise-specs`              |
-| Engineering | `eng-setup` | `eng-workspace.code-workspace` | `arise-specs`, `arise`     |
-| Architecture | `arch-setup` | `arch-workspace.code-workspace` | `arise-specs`, `arise`   |
-| DevOps      | `ops-setup` | `ops-workspace.code-workspace` | `arise-specs`, `arise`     |
-| Quality     | `qa-setup`  | `qa-workspace.code-workspace`  | `arise-specs`, `arise-e2e` |
-| App Dev     | `app-setup` | `appdev-workspace.code-workspace` | `appse-ai-community-apps`, `appse-ai-docs` |
+| PM          | `pm-setup`  | `arise-workspace.code-workspace`  | `arise-specs`              |
+| Design      | `design-setup`  | `arise-workspace.code-workspace`  | `arise-specs`, `arise-prototype` |
+| Engineering | `eng-setup` | `arise-workspace.code-workspace` | `arise-specs`, `arise`     |
+| Architecture | `arch-setup` | `arise-workspace.code-workspace` | `arise-specs`, `arise`   |
+| DevOps      | `ops-setup` | `arise-workspace.code-workspace` | `arise-specs`, `arise`     |
+| Quality     | `qa-setup`  | `arise-workspace.code-workspace`  | `arise-specs`, `arise-e2e` |
+| App Dev     | `app-setup` | `arise-workspace.code-workspace` | `appse-ai-community-apps`, `appse-ai-docs` |
 
 
 Canonical rules: `appse-core/conventions/workspace.md`.

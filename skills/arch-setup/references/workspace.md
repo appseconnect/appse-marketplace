@@ -1,6 +1,6 @@
 # arch-setup — Workspace Setup
 
-Clones the code and handbook repos, creates the **Architect workspace file**, checks
+Clones the code and handbook repos, adds them to the **shared workspace file** (`arise-workspace.code-workspace`), checks
 write access and ownership, and scaffolds the architecture folders.
 
 Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
@@ -12,7 +12,7 @@ Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
 | Constant | Value |
 |----------|-------|
 | Workspace root | `%USERPROFILE%\repos\arise-workspace` |
-| Workspace file | `%USERPROFILE%\repos\arise-workspace\arch-workspace.code-workspace` |
+| Workspace file | `%USERPROFILE%\repos\arise-workspace\arise-workspace.code-workspace` |
 | Specs clone target | `%USERPROFILE%\repos\arise-workspace\arise-specs` |
 | Code clone target | `%USERPROFILE%\repos\arise-workspace\arise` |
 | Specs repo URL | `https://insyncworld@dev.azure.com/insyncworld/APPSeCONNECT-Reimagine/_git/arise-specs` |
@@ -21,7 +21,7 @@ Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
 | Marketplace path | `%USERPROFILE%\.cursor\plugins\local\appse-marketplace` |
 | Role plugin name | `appse-architecture` |
 
-**Workspace roots for Architecture:** `arise-specs`, `arise`.
+**Repos Architecture adds to the workspace:** `arise-specs`, `arise`.
 
 ---
 
@@ -45,7 +45,9 @@ Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
 
    External clones are OK — reference their paths in the workspace file.
 
-3. **Write `arch-workspace.code-workspace`** (Architect role only):
+3. **Add the Architecture repos to `arise-workspace.code-workspace`** — follow **Writing the workspace file** in
+   `conventions/workspace.md`. Architecture adds `arise-specs` and `arise`. Add only what is missing; never remove or
+   change a folder that is already there. No file yet → create it with these folders:
 
    ```json
    {
@@ -59,9 +61,9 @@ Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
 
 4. **Open workspace** — branch by AI tool:
 
-   **Cursor:** `cursor "$env:USERPROFILE\repos\arise-workspace\arch-workspace.code-workspace"`
+   **Cursor:** `cursor "$env:USERPROFILE\repos\arise-workspace\arise-workspace.code-workspace"`
 
-   **Claude with VS Code:** **File → Open Workspace from File…** or `code "...arch-workspace.code-workspace"`
+   **Claude with VS Code:** **File → Open Workspace from File…** or `code "...arise-workspace.code-workspace"`
 
    **Claude Code:** open workspace file via `code` or manually.
 
@@ -102,7 +104,7 @@ Save `setup/arch-env-{YYYY-MM-DD}.md`:
 > "You are set up. Here is what I did:
 >
 > - Downloaded `arise` (the product code — read only for you) and `arise-specs` (the handbook).
-> - Made `arch-workspace.code-workspace` and opened it.
+> - {Made `arise-workspace.code-workspace` / Added both repos to `arise-workspace.code-workspace`} and opened it.
 > - Push to `arise-specs`: {works / does not work — {why and how to fix}}.
 > - Architecture owner: {yes / no / no owners set yet}.
 >
@@ -116,7 +118,7 @@ Save `setup/arch-env-{YYYY-MM-DD}.md`:
 ## What "done" looks like
 
 - [ ] The architecture tools are installed and your app can see them.
-- [ ] `arch-workspace.code-workspace` exists and is open, with `arise` and `arise-specs`.
+- [ ] `arise-workspace.code-workspace` exists and is open, with `arise` and `arise-specs`.
 - [ ] Push access to `arise-specs` and owner status have been checked and reported.
 - [ ] A note of the setup is saved.
 
@@ -126,6 +128,6 @@ Save `setup/arch-env-{YYYY-MM-DD}.md`:
 
 - Everything the user reads is plain English — `conventions/plain-english.md` (appse-core)
 - Safe to run again — only create what is missing, and always ask before downloading
-- Never merge Architect folders into another role's workspace file
+- Only add Architecture repos to `arise-workspace.code-workspace` — never remove or change a folder another role added
 - If Docker is not running, say so plainly and say what it is needed for — it is not
   needed today, but it will be

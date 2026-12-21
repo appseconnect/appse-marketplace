@@ -30,7 +30,7 @@ Do not use this skill for:
 - Install plugin (canonical): `handbook/playbooks/install-plugin.md`.
 - Plugin install convention: `conventions/plugin-install.md` in appse-core.
 - Azure DevOps config: `handbook/azdo-config.md` (read after `arise-specs` is available).
-- Role workspace convention: `conventions/workspace.md` in appse-core.
+- Workspace convention: `conventions/workspace.md` in appse-core.
 - Test push to AzDO: `/qa-push` (uses `mcp.json` from appse-core when configured in the IDE).
 
 ## Required Inputs
@@ -57,7 +57,7 @@ Constants the skill uses (do not ask unless overrides above):
 | Marketplace path (Cursor) | `%USERPROFILE%\.cursor\plugins\local\appse-marketplace` |
 | Marketplace repo URL | `https://github.com/appseconnect/appse-marketplace.git` |
 | Role plugin name | `appse-quality` |
-| Workspace file | `%USERPROFILE%\repos\arise-workspace\qa-workspace.code-workspace` |
+| Workspace file | `%USERPROFILE%\repos\arise-workspace\arise-workspace.code-workspace` |
 | Setup report path | `%USERPROFILE%\repos\arise-workspace\setup\qa-env-{YYYY-MM-DD}.md` |
 
 ## Why the workspace matters
@@ -184,7 +184,7 @@ After `arise-specs` is available (Phase 4), re-read `handbook/azdo-config.md` fo
 
 4. **Create or update the multi-root workspace file** (pause for confirmation):
 
-   Write `%USERPROFILE%\repos\arise-workspace\qa-workspace.code-workspace` (QA role only — do not merge with other role workspace files; see `conventions/workspace.md`):
+   Add the Quality repos to `%USERPROFILE%\repos\arise-workspace\arise-workspace.code-workspace` — follow **Writing the workspace file** in `conventions/workspace.md`. Quality adds `arise-specs` and `arise-e2e`. Add only what is missing; never remove or change a folder that is already there. No file yet → create it with these folders:
 
    ```json
    {
@@ -203,16 +203,16 @@ After `arise-specs` is available (Phase 4), re-read `handbook/azdo-config.md` fo
    **Cursor:**
 
    ```powershell
-   cursor "$env:USERPROFILE\repos\arise-workspace\qa-workspace.code-workspace"
+   cursor "$env:USERPROFILE\repos\arise-workspace\arise-workspace.code-workspace"
    ```
 
    **Claude with VS Code:** **File → Open Workspace from File…** or:
 
    ```powershell
-   code "$env:USERPROFILE\repos\arise-workspace\qa-workspace.code-workspace"
+   code "$env:USERPROFILE\repos\arise-workspace\arise-workspace.code-workspace"
    ```
 
-   **Claude Code:** open via `code` if available, or instruct the engineer to open `qa-workspace.code-workspace` manually.
+   **Claude Code:** open via `code` if available, or instruct the engineer to open `arise-workspace.code-workspace` manually.
 
 6. **Verify both required roots are visible** to the agent (read-only file checks):
 
@@ -319,9 +319,9 @@ After all phases complete, save the run record to `%USERPROFILE%\repos\arise-wor
 ## Phase 4 — Workspace and repositories
 
 - Workspace root: `{workspace-root}`
-- Workspace file: `{workspace-root}\qa-workspace.code-workspace`
+- Workspace file: `{workspace-root}\arise-workspace.code-workspace`
 - Workspace opened in IDE: yes / no
-- Workspace roots: `arise-specs` + `arise-e2e` only (no `arise`)
+- Folders this setup added: `arise-specs` + `arise-e2e` (never `arise` — another role's setup adds that)
 - Agent can read `arise-specs/handbook/playbooks/quality-engineering/...`: yes / no
 - Agent can read `arise-e2e/...`: yes / no
 
@@ -347,7 +347,7 @@ After all phases complete, save the run record to `%USERPROFILE%\repos\arise-wor
 
 - [ ] You told me which app you are using, and the testing tools are installed.
 - [ ] Azure DevOps is connected and pointed at the right project.
-- [ ] `qa-workspace.code-workspace` exists and is open.
+- [ ] `arise-workspace.code-workspace` exists and is open.
 - [ ] Two repos are downloaded and in the workspace: `arise-specs`, the handbook, and
       `arise-e2e`, where the automated tests live.
 - [ ] Docker is reachable — you will need it to run a feature for testing.
@@ -372,7 +372,7 @@ After all phases complete, save the run record to `%USERPROFILE%\repos\arise-wor
 - [ ] `git pull` was never attempted on a dirty working tree.
 - [ ] Skill did not clone, read, or execute commands in the `arise` platform monorepo.
 - [ ] Final DoD aligns with workspace requirements in `handbook/playbooks/quality-engineering/index.md`.
-- [ ] `qa-workspace.code-workspace` includes `arise-specs` and `arise-e2e` as folder roots only.
+- [ ] `arise-workspace.code-workspace` includes `arise-specs` and `arise-e2e`, and every folder that was there before is still there.
 
 ## Guardrails
 

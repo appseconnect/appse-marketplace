@@ -200,8 +200,8 @@ repo, specs first, relative paths, `"name"` = repo name:
 }
 ```
 
-This is the all-repos file for the person setting the product up. Role workspace files
-(`pm-workspace.code-workspace`, …) are still written by each `{role}-setup`.
+This is the one workspace file for the product. Each `{role}-setup` adds its role's
+repos to this same file — it never writes a file of its own (`conventions/workspace.md`).
 
 ### Step 9 — Save to the server (the person does it)
 

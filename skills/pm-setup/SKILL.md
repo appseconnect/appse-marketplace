@@ -3,7 +3,7 @@ name: pm-setup
 description: >
   One-step setup for the Product Manager on appse ai. Installs appse-core and appse-product for your AI tool
   (Cursor, Claude Code, or Claude with VS Code), then sets up the workspace — clones
-  arise-specs, creates pm-workspace.code-workspace and checks your tools (Zoho Desk MCP, optional Azure DevOps MCP).
+  arise-specs, adds it to arise-workspace.code-workspace and checks your tools (Zoho Desk MCP, optional Azure DevOps MCP).
   Run once per machine; run again any time to re-check a broken setup — it skips what is
   already done. Trigger on "setup product", "init product", "set up the handbook", "pm-setup", "install pm plugins", or
   "get my environment ready".

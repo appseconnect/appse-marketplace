@@ -3,7 +3,7 @@ name: qa-setup
 description: >
   One-step setup for the Quality Engineer on appse ai. Installs appse-core and appse-quality for your AI tool
   (Cursor, Claude Code, or Claude with VS Code), then sets up the workspace — clones
-  arise-specs and arise-e2e, creates qa-workspace.code-workspace and checks your tools (Docker, Playwright, Azure DevOps).
+  arise-specs and arise-e2e, adds them to arise-workspace.code-workspace and checks your tools (Docker, Playwright, Azure DevOps).
   Run once per machine; run again any time to re-check a broken setup — it skips what is
   already done. Trigger on "setup qa", "init qa", "set up testing environment", "check my qa setup", "qa-setup", "install qa plugins", or
   "get my environment ready".

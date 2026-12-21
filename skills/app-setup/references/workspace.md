@@ -13,18 +13,18 @@ local Docker, and leaves you with a running platform to build and test apps agai
 
 | Constant          | Value                                                                                     |
 | ----------------- | ----------------------------------------------------------------------------------------- |
-| Workspace root    | `%USERPROFILE%\repos\appseai-apps-workspace`                                              |
-| Workspace file    | `%USERPROFILE%\repos\appseai-apps-workspace\appdev-workspace.code-workspace`              |
-| Apps clone target | `%USERPROFILE%\repos\appseai-apps-workspace\appse-ai-community-apps`                      |
+| Workspace root    | `%USERPROFILE%\repos\arise-workspace`                                              |
+| Workspace file    | `%USERPROFILE%\repos\arise-workspace\arise-workspace.code-workspace`              |
+| Apps clone target | `%USERPROFILE%\repos\arise-workspace\appse-ai-community-apps`                      |
 | Apps repo URL     | `https://insyncworld@dev.azure.com/insyncworld/appseai-apps/_git/appse-ai-community-apps` |
-| Docs clone target | `%USERPROFILE%\repos\appseai-apps-workspace\appse-ai-docs`                                |
+| Docs clone target | `%USERPROFILE%\repos\arise-workspace\appse-ai-docs`                                |
 | Docs repo URL     | `https://github.com/appseconnect/appse-ai-docs.git`                                       |
 | Compose template  | `references/docker-compose-public.yaml` in the installed `appse-appdev` plugin            |
-| Compose file      | `%USERPROFILE%\repos\appseai-apps-workspace\docker-compose.yaml` (local copy — holds secrets) |
+| Compose file      | `%USERPROFILE%\repos\arise-workspace\docker-compose.yaml` (local copy — holds secrets) |
 | Image registry    | `pulicacr.azurecr.io` (private — requires login)                                          |
 | Workflow UI       | http://localhost:3000                                                                     |
 | App-credential UI | http://localhost:8084                                                                     |
-| Setup report      | `%USERPROFILE%\repos\appseai-apps-workspace\setup\appdev-env-{YYYY-MM-DD}.md`             |
+| Setup report      | `%USERPROFILE%\repos\arise-workspace\setup\appdev-env-{YYYY-MM-DD}.md`             |
 
 ---
 
@@ -32,11 +32,24 @@ local Docker, and leaves you with a running platform to build and test apps agai
 
 ### Step 1 — Setup Repos (pause before clone)
 
-1. Create `%USERPROFILE%\repos\appseai-apps-workspace` and `setup\` if missing.
+1. Create `%USERPROFILE%\repos\arise-workspace` and `setup\` if missing.
 2. **Clone or pull both repos** (confirm first; stop on a dirty tree):
    - `appse-ai-community-apps` (Azure DevOps — apps source)
    - `appse-ai-docs` (GitHub — documentation)
-3. **Write `appdev-workspace.code-workspace`** with both roots:
+3. **Add both repos to `arise-workspace.code-workspace`** — the one workspace file every role uses.
+   This plugin stands alone, so the rules are here in full:
+
+   - No file yet → create it with the two folders below, as strict JSON.
+   - File exists → read it as JSONC. Add whichever of the two folders is missing, at the
+     end. Match on the folder the `path` points at, not on its text.
+   - Never remove, reorder or change a folder that is already there — another role's
+     setup put it there. Never touch `settings` or anything else in the file.
+   - Nothing to add → do not write the file.
+   - Show what will be added and ask before writing. Writing loses any comments in the
+     file — say so first when it has some.
+   - An old `%USERPROFILE%\repos\appseai-apps-workspace` folder is there → say so. Offer
+     to use the clones in it where they are (add them by full path) or to clone again
+     under `arise-workspace`. Never move or delete the old folder without a yes.
 
    ```json
    {
@@ -73,8 +86,8 @@ Copy it into the workspace root as `docker-compose.yaml` — **only if missing**
 an existing copy, it holds the developer's local secrets. Then bring up the stack from the copy:
 
 ```powershell
-docker compose -f "$env:USERPROFILE\repos\appseai-apps-workspace\docker-compose.yaml" pull
-docker compose -f "$env:USERPROFILE\repos\appseai-apps-workspace\docker-compose.yaml" up -d
+docker compose -f "$env:USERPROFILE\repos\arise-workspace\docker-compose.yaml" pull
+docker compose -f "$env:USERPROFILE\repos\arise-workspace\docker-compose.yaml" up -d
 ```
 
 Before `up`, confirm the compose prerequisites:
@@ -101,7 +114,7 @@ Before `up`, confirm the compose prerequisites:
 
 ### Step 5 — Verify the Stack
 
-- `docker compose -f "$env:USERPROFILE\repos\appseai-apps-workspace\docker-compose.yaml" ps` — all services up/healthy.
+- `docker compose -f "$env:USERPROFILE\repos\arise-workspace\docker-compose.yaml" ps` — all services up/healthy.
 - Open the **Workflow UI** (http://localhost:3000) and the **app-credential UI**
   (http://localhost:8084).
 - Unhealthy services → check `docker compose logs` for the failing container (usually
@@ -129,7 +142,7 @@ Save `setup/appdev-env-{YYYY-MM-DD}.md`:
 >
 > - Downloaded `appse-ai-community-apps`, where apps are built, and `appse-ai-docs`,
 >   where they get documented.
-> - Made you a workspace file and opened it. Open `appdev-workspace.code-workspace`
+> - {Made you a workspace file / Added both repos to your workspace file} and opened it. Open `arise-workspace.code-workspace`
 >   from now on.
 > - Started a full local copy of appse ai, so you can test an app end to end without
 >   touching anything shared.
@@ -145,7 +158,7 @@ Save `setup/appdev-env-{YYYY-MM-DD}.md`:
 
 ## What "done" looks like
 
-- [ ] Both repos are downloaded, and `appdev-workspace.code-workspace` is open.
+- [ ] Both repos are downloaded, and `arise-workspace.code-workspace` is open.
 - [ ] Docker is installed and running.
 - [ ] You are signed in to the image store.
 - [ ] A local copy of appse ai is running.
@@ -161,7 +174,7 @@ Save `setup/appdev-env-{YYYY-MM-DD}.md`:
 - Warn before the large download, and say roughly how big it is
 - Safe to run again — only create what is missing. Always ask before downloading, and
   before `docker compose pull` (large images).
-- Never merge App Dev roots into another role's workspace file.
+- Only add App Dev repos to `arise-workspace.code-workspace` — never remove or change a folder another role added.
 - A running local platform is a hard prerequisite for `app-create` / `app-action` /
   `app-trigger` / `app-tools`.
 - Skills create the app + operations in `appse-ai-community-apps`; the developer writes the

@@ -1,7 +1,7 @@
 # ops-setup — Initialize the DevOps Environment
 
-First skill in the DevOps plugin. Clones repos, creates the **DevOps role workspace
-file**, maps deploy structure, scaffolds deployment folders, validates cloud toolchain.
+First skill in the DevOps plugin. Clones repos, adds them to the **shared workspace
+file** (`arise-workspace.code-workspace`), maps deploy structure, scaffolds deployment folders, validates cloud toolchain.
 
 Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
 
@@ -12,7 +12,7 @@ Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
 | Constant | Value |
 |----------|-------|
 | Workspace root | `%USERPROFILE%\repos\arise-workspace` |
-| Workspace file | `%USERPROFILE%\repos\arise-workspace\ops-workspace.code-workspace` |
+| Workspace file | `%USERPROFILE%\repos\arise-workspace\arise-workspace.code-workspace` |
 | Specs clone target | `%USERPROFILE%\repos\arise-workspace\arise-specs` |
 | Code clone target | `%USERPROFILE%\repos\arise-workspace\arise` |
 | Specs repo URL | `https://insyncworld@dev.azure.com/insyncworld/APPSeCONNECT-Reimagine/_git/arise-specs` |
@@ -21,7 +21,7 @@ Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
 | Marketplace path | `%USERPROFILE%\.cursor\plugins\local\appse-marketplace` |
 | Role plugin name | `appse-devops` |
 
-**Workspace roots for DevOps:** `arise-specs`, `arise`.
+**Repos DevOps adds to the workspace:** `arise-specs`, `arise`.
 
 ---
 
@@ -39,7 +39,9 @@ Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
 
 3. Scan `arise/deploy/` and map layout after clone.
 
-4. **Write `ops-workspace.code-workspace`** (DevOps role only):
+4. **Add the DevOps repos to `arise-workspace.code-workspace`** — follow **Writing the workspace file** in
+   `conventions/workspace.md`. DevOps adds `arise-specs` and `arise`. Add only what is missing; never remove or
+   change a folder that is already there. No file yet → create it with these folders:
 
    ```json
    {
@@ -53,9 +55,9 @@ Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
 
 5. **Open workspace** — branch by AI tool:
 
-   **Cursor:** `cursor "$env:USERPROFILE\repos\arise-workspace\ops-workspace.code-workspace"`
+   **Cursor:** `cursor "$env:USERPROFILE\repos\arise-workspace\arise-workspace.code-workspace"`
 
-   **Claude with VS Code:** **File → Open Workspace from File…** or `code "...ops-workspace.code-workspace"`
+   **Claude with VS Code:** **File → Open Workspace from File…** or `code "...arise-workspace.code-workspace"`
 
    **Claude Code:** open workspace file via `code` or manually.
 
@@ -101,7 +103,7 @@ Save `setup/ops-env-{YYYY-MM-DD}.md`:
 > "You are set up. Here is what I did:
 >
 > - Downloaded both repos: `arise`, the product code, and `arise-specs`, the handbook.
-> - Made you a workspace file and opened it. Open `ops-workspace.code-workspace` from
+> - {Made you a workspace file / Added both repos to your workspace file} and opened it. Open `arise-workspace.code-workspace` from
 >   now on and both will be there.
 > - Mapped what is already in `arise/deploy/`, so anything I write later follows the
 >   layout that is there rather than inventing a new one.
@@ -121,7 +123,7 @@ Save `setup/ops-env-{YYYY-MM-DD}.md`:
 ## What "done" looks like
 
 - [ ] The deployment tools are installed and your app can see them.
-- [ ] `ops-workspace.code-workspace` exists and is open.
+- [ ] `arise-workspace.code-workspace` exists and is open.
 - [ ] Both `arise` and `arise-specs` are downloaded and in the workspace.
 - [ ] The existing `arise/deploy/` layout is written down in the setup note.
 - [ ] Your tools have been checked, and you have been told about anything missing.
@@ -135,4 +137,4 @@ Save `setup/ops-env-{YYYY-MM-DD}.md`:
 - Safe to run again — only create what is missing, and always ask before downloading
 - Never put real build records into the image map during setup
 - Never read out or print a secret's value — names only
-- Never merge DevOps folders into another role's workspace file
+- Only add DevOps repos to `arise-workspace.code-workspace` — never remove or change a folder another role added

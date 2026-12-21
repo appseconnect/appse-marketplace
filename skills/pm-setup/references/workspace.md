@@ -1,7 +1,7 @@
 # pm-setup — Initialize the Product Environment
 
 First skill to run in the Product plugin. Verifies prerequisites, clones the
-handbook repo, creates the **PM role workspace file**, scaffolds folders, and
+handbook repo, adds the PM repos to the **shared workspace file** (`arise-workspace.code-workspace`), scaffolds folders, and
 validates PM tooling.
 
 Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
@@ -13,7 +13,7 @@ Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
 | Constant | Value |
 |----------|-------|
 | Workspace root | `%USERPROFILE%\repos\arise-workspace` |
-| Workspace file | `%USERPROFILE%\repos\arise-workspace\pm-workspace.code-workspace` |
+| Workspace file | `%USERPROFILE%\repos\arise-workspace\arise-workspace.code-workspace` |
 | Specs clone target | `%USERPROFILE%\repos\arise-workspace\arise-specs` |
 | Specs repo URL | `https://insyncworld@dev.azure.com/insyncworld/APPSeCONNECT-Reimagine/_git/arise-specs` |
 | Setup report | `%USERPROFILE%\repos\arise-workspace\setup\pm-env-{YYYY-MM-DD}.md` |
@@ -22,7 +22,7 @@ Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
 | Marketplace repo URL | `https://github.com/appseconnect/appse-marketplace.git` |
 | Role plugin name | `appse-product` |
 
-**Workspace roots for PM:** `arise-specs` only.
+**Repos PM adds to the workspace:** `arise-specs` only.
 
 ---
 
@@ -54,7 +54,9 @@ Follow these steps in order. Do not skip or reorder.
 
    Default target: `%USERPROFILE%\repos\arise-workspace\arise-specs`. If a clone exists elsewhere, use that path in the workspace file instead.
 
-3. **Write `pm-workspace.code-workspace`** (PM role only — do not merge other roles):
+3. **Add the PM repos to `arise-workspace.code-workspace`** — follow **Writing the workspace file** in
+   `conventions/workspace.md`. PM adds `arise-specs`. Add only what is missing; never remove or
+   change a folder that is already there. No file yet → create it with these folders:
 
    ```json
    {
@@ -70,16 +72,16 @@ Follow these steps in order. Do not skip or reorder.
    **Cursor:**
 
    ```powershell
-   cursor "$env:USERPROFILE\repos\arise-workspace\pm-workspace.code-workspace"
+   cursor "$env:USERPROFILE\repos\arise-workspace\arise-workspace.code-workspace"
    ```
 
    **Claude with VS Code** — **File → Open Workspace from File…** or:
 
    ```powershell
-   code "$env:USERPROFILE\repos\arise-workspace\pm-workspace.code-workspace"
+   code "$env:USERPROFILE\repos\arise-workspace\arise-workspace.code-workspace"
    ```
 
-   **Claude Code** — open the workspace file via `code` if available, or instruct the engineer to open `pm-workspace.code-workspace` manually.
+   **Claude Code** — open the workspace file via `code` if available, or instruct the engineer to open `arise-workspace.code-workspace` manually.
 
 5. **Verify** agent can read `arise-specs/handbook/azdo-config.md`.
 
@@ -126,8 +128,8 @@ Save setup report to `setup/pm-env-{YYYY-MM-DD}.md` and print summary:
 >
 > - Downloaded the handbook — the shared folder where all product documents live.
 >   It is at `{path}`, on the `{branch}` branch.
-> - Made you a workspace file and opened it. From now on, open
->   `pm-workspace.code-workspace` and everything will be where you expect it.
+> - {Made you a workspace file / Added the handbook to your workspace file} and opened it. From now on, open
+>   `arise-workspace.code-workspace` and everything will be where you expect it.
 > - Created the folders for the product plan, EPICs, releases, the roadmap and so on.
 >   Anything you already had is untouched.
 > - Connected to Zoho Desk and Azure DevOps: {connected / not connected, and why}.
@@ -144,7 +146,7 @@ Save setup report to `setup/pm-env-{YYYY-MM-DD}.md` and print summary:
 ## What "done" looks like
 
 - [ ] The Product Manager tools are installed and your app can see them.
-- [ ] `pm-workspace.code-workspace` exists and is open.
+- [ ] `arise-workspace.code-workspace` exists and is open.
 - [ ] The handbook is downloaded and readable.
 - [ ] The product folders exist, with nothing of yours overwritten.
 - [ ] A note of the setup is saved at `setup/pm-env-{date}.md`.
@@ -155,7 +157,7 @@ Save setup report to `setup/pm-env-{YYYY-MM-DD}.md` and print summary:
 
 - Everything the user reads is plain English — `conventions/plain-english.md` (appse-core)
 - Safe to run again — only create what is missing, and always ask before downloading
-- Never merge PM folders into another role's workspace file
+- Only add PM repos to `arise-workspace.code-workspace` — never remove or change a folder another role added
 - A connection that fails is a warning, not a dead end. Say what still works, what
   does not, and how to fix it later
 - Never write passwords or access tokens to disk

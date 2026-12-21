@@ -3,7 +3,7 @@ name: design-setup
 description: >
   One-step setup for the Product Designer on appse ai. Installs appse-core, appse-design (ds-design, ds-review, ds-prototype-init, ds-prototype) and appse-product (for /pm-research) for your AI tool
   (Cursor, Claude Code, or Claude with VS Code), then sets up the workspace — clones
-  arise-specs, creates ds-workspace.code-workspace and checks your design tool (Paper or Figma MCP — whichever arise-specs says the team uses).
+  arise-specs and the prototype project (arise-prototype), adds them to arise-workspace.code-workspace and checks your design tool (Paper or Figma MCP — whichever arise-specs says the team uses).
   Run once per machine; run again any time to re-check a broken setup — it skips what is
   already done. Trigger on "setup design", "init design", "set up design environment", "design-setup", "install design plugins", or
   "get my environment ready".

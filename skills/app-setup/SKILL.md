@@ -3,7 +3,7 @@ name: app-setup
 description: >
   One-step setup for the App Developer on appse ai. Installs appse-appdev (no appse-core) for your AI tool
   (Cursor, Claude Code, or Claude with VS Code), then sets up the workspace — clones
-  appse-ai-community-apps and appse-ai-docs, creates appdev-workspace.code-workspace and checks your tools (Docker and a local appse ai stack).
+  appse-ai-community-apps and appse-ai-docs, adds them to arise-workspace.code-workspace and checks your tools (Docker and a local appse ai stack).
   Run once per machine; run again any time to re-check a broken setup — it skips what is
   already done. Trigger on "setup appdev", "init appdev", "run appse ai locally", "start building an app", "app-setup", "install app plugins", or
   "get my environment ready".
