@@ -252,7 +252,24 @@ Verify Docker CLI is available. This skill does **not** start the platform stack
    npx playwright install
    ```
 
-2. Emit the setup report (template below) and save to `%USERPROFILE%\repos\arise-workspace\setup\qa-env-{YYYY-MM-DD}.md`.
+2. Check the design tool — optional, never a stop:
+
+   - **Design tool — read only.** Read `arise-specs/.appse/skills-config.yaml` → `design.tool`
+     and check that one tool, not every tool. Optional — warn if failing, never block.
+
+     | `design.tool` | Check | Not connected |
+     |---|---|---|
+     | `paper` | Paper MCP — `get_basic_info` returns the open file | Warn: "Open the Paper desktop app with the team's file open, and turn on its MCP server for your AI tool. Without it, test cases are written from the design note alone." |
+     | `figma` | Figma MCP — `whoami` returns the signed-in user | Warn, link connector settings |
+     | empty, or no `design` block | Skip | Say the team has not picked a design tool yet |
+
+     Quality only **reads** designs: screens, values, screenshots. Never draw, change, move,
+     rename or delete anything in a design file, and never resolve or post a comment
+     there. Something wrong in a design → tell the designer; it is fixed with
+     `/ds-design`. Use only the reading tools — `get_*`, `find_*`, `list_*`, `export*` in
+     Paper; `get_*` in Figma.
+
+3. Emit the setup report (template below) and save to `%USERPROFILE%\repos\arise-workspace\setup\qa-env-{YYYY-MM-DD}.md`.
 
 ## Auto-run vs pause policy
 
@@ -340,6 +357,7 @@ After all phases complete, save the run record to `%USERPROFILE%\repos\arise-wor
 
 - Playwright version: {version} / not installed
 - Action: already installed / npm install + playwright install run
+- Design tool ({Paper / Figma / not set}): connected / not connected — read only either way
 
 ---
 
@@ -385,6 +403,7 @@ After all phases complete, save the run record to `%USERPROFILE%\repos\arise-wor
 
 ### General
 
+- The design file is read only for Quality — never draw, change or delete anything in Paper or Figma.
 - Never run `az devops logout` under any circumstance.
 - Never write a PAT or any token to disk; never include token values in the setup report.
 - Never `git pull` if `git status` reports a dirty working tree — surface the dirty state and stop.

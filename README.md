@@ -402,7 +402,7 @@ someone with two roles gets both sets of repos in the one file.
 | ----------- | ---------- | ------------------------------ | -------------------------- |
 | PM          | `pm-setup`  | `arise-workspace.code-workspace`  | `arise-specs`              |
 | Design      | `design-setup`  | `arise-workspace.code-workspace`  | `arise-specs`, `arise-prototype` |
-| Engineering | `eng-setup` | `arise-workspace.code-workspace` | `arise-specs`, `arise`     |
+| Engineering | `eng-setup` | `arise-workspace.code-workspace` | `arise-specs`, `arise`, `arise-prototype` (read only) |
 | Architecture | `arch-setup` | `arise-workspace.code-workspace` | `arise-specs`, `arise`   |
 | DevOps      | `ops-setup` | `arise-workspace.code-workspace` | `arise-specs`, `arise`     |
 | Quality     | `qa-setup`  | `arise-workspace.code-workspace`  | `arise-specs`, `arise-e2e` |
