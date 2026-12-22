@@ -32,6 +32,10 @@ product:
   set_by: "{role}"                  # role name, e.g. "Product Lead" — no emails
 
 # The blocks below are added later by the skills that own them:
+#   platform,
+#   products      → /product-init "add a product"  (template in appse-core:
+#                   conventions/references/skills-config.products.template.yaml)
+#                   Not present = the product line has one product.
 #   planning_hub  → /pm-plan            (template in appse-product)
 #   branches      → /worktree-start     (template in appse-core)
 #   design        → /ds-design          (template in appse-design)

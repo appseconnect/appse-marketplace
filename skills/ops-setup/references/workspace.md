@@ -31,6 +31,13 @@ Read `conventions/workspace.md` (appse-core) for repo URLs and workspace rules.
 
 - Load `AGENTS.md` and `conventions/workspace.md`.
 
+**Several products** — as soon as `arise-specs` is on this machine, read
+`../../references/products-setup.md`. When the settings list more than one product, it
+changes three things in the steps below: it asks which products you work on, it
+decides which code repos are downloaded, and every `handbook/product/`,
+`handbook/engineering/` or `handbook/design/` path is checked and created under each
+product's own folder (`handbook/products/{product}/…`). One product → nothing changes.
+
 ### Step 2 — Workspace and Repositories (pause before clone)
 
 1. Create `%USERPROFILE%\repos\arise-workspace` and `setup/` if missing.

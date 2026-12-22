@@ -8,9 +8,13 @@ description: >
   the specs repo (handbook folders and `.appse/skills-config.yaml` with the `product`
   block), adds a README to the other three, and writes `{slug}-workspace.code-workspace`.
   Never creates a repo or a board project on the server — it checks, then tells you what
-  to ask for. Safe to run again: it only adds what is missing. Trigger on "product-init",
-  "init a new product", "new product line", "set up a new product", "start a new product",
-  "create the product environment", or "add a product to the skills". To set up one
+  to ask for. Safe to run again: it only adds what is missing. Also adds a product to a
+  platform that is already set up (for example "AI Agents" beside "Workflow" in appse ai):
+  no new repos — a docs folder of its own in the specs repo and one entry in the team
+  settings, with where its code lives. Trigger on "product-init", "init a new product",
+  "new product line", "set up a new product", "start a new product", "create the product
+  environment", "add a product", "add a product to the platform", "new product in appse ai",
+  "add AI Agents as a product", or "add a product to the skills". To set up one
   person's machine for an existing product, use the role skill instead (`/pm-setup`,
   `/eng-setup`, …).
 ---
@@ -23,10 +27,26 @@ Entry skill from [appse-marketplace](https://github.com/appseconnect/appse-marke
 **one product** ready to be worked on. Run it once, before anyone runs a role setup for
 the new product.
 
+## Two jobs — pick one first
+
+| The user wants | What it is | Follow |
+|----------------|------------|--------|
+| A **new product line** — its own name, its own repos, its own team space (`appse kova`) | Four repos, a workspace, a full handbook | The workflow below |
+| A **new product inside a platform that is already set up** — `AI Agents` beside `Workflow` in appse ai | No new repos. A docs folder of its own and one settings entry | [references/add-product.md](references/add-product.md) — and nothing below |
+
+Not clear which → ask once:
+
+> "Is this a new product inside **appse ai** — sharing its repos and board — or a
+> separate product line with repos of its own?"
+
+When the open workspace already has a specs repo with a `product` block, and the user
+says "add a product", it is the second job.
+
 ## Required plugins
 
-`appse-core` — for `conventions/paths.md`, `conventions/workspace.md`,
-`conventions/plain-english.md` and the `fumadocs-formatting` skill. Not installed → say
+`appse-core` — for `conventions/paths.md`, `conventions/products.md`,
+`conventions/workspace.md`, `conventions/plain-english.md` and the
+`fumadocs-formatting` skill. Not installed → say
 so and point to any `/{role}-setup`, which installs it. Do not continue without it.
 
 ## The four repos
@@ -177,7 +197,9 @@ Show one summary and wait for an explicit yes:
 
 Write `{specs}/.appse/skills-config.yaml` from `references/product-config.template.yaml`.
 
-- File missing → create it with the `product` block.
+- File missing → create it with the `product` block. A new product line starts with
+  one product and no `products` block — the single-product layout
+  (`conventions/products.md`). A second product is added later with "add a product".
 - File exists without a `product` block → add the block; change nothing else in the file.
 - File exists with a `product` block → show the difference and ask before changing any
   value.
@@ -248,7 +270,11 @@ Save `{workspace-root}/setup/product-init-{YYYY-MM-DD}.md` and print it:
 
 ## Known limit — remove this section when it no longer applies
 
-The role and pipeline skills were written for the first product. Many still use its
+This limit is about a new **product line**. It does not apply to "add a product":
+products inside one platform share the repos the skills already know, and the skills
+find each product's folder through `conventions/products.md`.
+
+The role and pipeline skills were written for the first product line. Many still use its
 repo names (`arise`, `arise-specs`, `arise-e2e`), its Azure DevOps project and its
 workspace folder directly, and do **not** read the `product` block yet.
 
@@ -269,6 +295,9 @@ the Step 10 report with:
 - [ ] No existing file was overwritten, and no repo or board project was created on the server.
 - [ ] Nothing was committed or pushed by the skill — the person was given the commands.
 - [ ] `{slug}-workspace.code-workspace` exists and the report is saved.
+
+For "add a product", the checklist is at the end of
+[references/add-product.md](references/add-product.md).
 
 ## Output Rules
 

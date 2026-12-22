@@ -48,6 +48,22 @@ marketplace ships one **`{role}-setup`** skill per role: it asks your AI tool, i
 | DevOps Engineer | `/ops-setup` |
 | App Developer | `/app-setup` |
 
+### Adding a product to the platform
+
+One platform can hold several products — for appse ai: **Workflow**,
+**MCP Server Management** and **AI Agents**. Each has its own PRD → EPICs → Features,
+architecture, specs, tests and deployment notes, in its own folder of `arise-specs`.
+Its code can be a folder of a shared repo or a repo of its own.
+
+```text
+/product-init add a product
+```
+
+No repos or workspaces are created — the product gets a docs folder
+(`handbook/products/{product}/`) and one entry in the team settings. Every skill then
+works out which product a piece of work belongs to before it reads or writes. Rules:
+`appse-core/conventions/products.md`.
+
 ### Starting a new product line
 
 `/product-init` sets up **one product**, where `/{role}-setup` sets up **one person**.

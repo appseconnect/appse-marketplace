@@ -35,6 +35,13 @@ Follow these steps in order. Do not skip or reorder.
 - Load `AGENTS.md` → brand, paths, AzDO config.
 - Load `conventions/workspace.md` → PM workspace file and repo URLs.
 
+**Several products** — as soon as `arise-specs` is on this machine, read
+`../../references/products-setup.md`. When the settings list more than one product, it
+changes three things in the steps below: it asks which products you work on, it
+decides which code repos are downloaded, and every `handbook/product/`,
+`handbook/engineering/` or `handbook/design/` path is checked and created under each
+product's own folder (`handbook/products/{product}/…`). One product → nothing changes.
+
 ### Step 2 — Workspace and Repository (pause before clone)
 
 1. Create workspace root and setup folder (confirm if new):

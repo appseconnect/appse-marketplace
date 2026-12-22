@@ -49,6 +49,47 @@ disagree, `conventions/paths.md` wins — tell the user, and use its layout.
 | `handbook/design-system/index.md`, `layout.md` | the design team |
 | `handbook/engineering/deployments/image-map.json` | `/ops-build` |
 
+### A product's tree
+
+Used by "add a product" ([add-product.md](add-product.md)) — once per product under
+`handbook/products/{product}/`, and once for the shared tree at `handbook/platform/`.
+It is the same `product/` and `engineering/` layout as above, one level down.
+
+```
+handbook/
+├── platform/                         ← shared by every product — same tree as below
+└── products/
+    ├── index.md
+    ├── meta.json
+    └── {product}/
+        ├── index.md                  ← the product's name and one line on what it is
+        ├── meta.json
+        ├── product/
+        │   ├── index.md
+        │   ├── epics/index.md
+        │   ├── releases/index.md
+        │   ├── handoffs/index.md
+        │   ├── insights/.gitkeep
+        │   └── competitors/.gitkeep
+        ├── engineering/
+        │   ├── index.md
+        │   ├── architecture/
+        │   │   ├── decisions/.gitkeep
+        │   │   ├── reviews/.gitkeep
+        │   │   └── system-design/.gitkeep
+        │   ├── specs/.gitkeep
+        │   └── deployments/env/.gitkeep
+        ├── design/handoffs/.gitkeep
+        └── discovery/.gitkeep
+```
+
+`handbook/design-system/`, `handbook/playbooks/`, `handbook/guidelines/`,
+`handbook/azdo-config.md` and `planning/` stay where they are — every product shares
+them. Never copy them under a product.
+
+Not created here: `prd.md` (`/pm-prd`), the architecture pages (`/arch-design`),
+`image-map.json` (`/ops-build`).
+
 ### Index pages
 
 Every `index.md` is a short page with Fumadocs frontmatter and one or two plain
