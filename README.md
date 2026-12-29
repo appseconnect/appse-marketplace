@@ -111,7 +111,7 @@ in the Feature doc, never as their own doc or branch.
    │
 /pm-feature               Feature doc, stories inline (sets feature slug)
    │
-/worktree-start         branch: EPIC (T1) or {epic}/{feature} (T3)
+/worktree-start         branch: whole EPIC or one {epic}/{feature}
    │
 /pm-board          (optional) EPIC → Feature (stories inline) → Azure DevOps
 /pm-board hand off         (optional) [pm-to-eng] move backlog → Engineering
@@ -272,7 +272,7 @@ and git wins any disagreement.
 
 | Skill        | Moment                                   | Source                                        |
 | ------------ | ---------------------------------------- | --------------------------------------------- |
-| `eng-run` | Engineer dev loop (after `eng-dev`)      | Build from `arise` on user branch             |
+| `eng-run` | Engineer dev loop (after `eng-dev`)      | Build from `arise` on working branch            |
 | `qa-env`  | QA test (after `ops-build`)              | Pull mapped digest — no rebuild               |
 | `ops-deploy` | Production (after Gate 4 + `ops-plan`) | Kubernetes or Compose files under `arise/deploy/` |
 
@@ -416,32 +416,32 @@ Canonical rules: `appse-core/conventions/workspace.md`.
 Branch namespace prefix: **`appseai`** (not the repo name `arise`).
 
 
-| Tier | Branch              | Pattern                             |
-| ---- | ------------------- | ----------------------------------- |
-| T1   | EPIC integration    | `appseai/feature/{epic}`            |
-| T3   | Feature (under EPIC)| `appseai/feature/{epic}/{feature}`  |
-| T2   | Developer           | `appseai/{user}/{feature-id}`       |
+| Branch               | Pattern                               | Starts from / goes back to |
+| -------------------- | ------------------------------------- | -------------------------- |
+| Whole EPIC           | `appseai/{epic}/epic`                 | the base branch            |
+| One feature          | `appseai/{epic}/{feature}`            | the base branch            |
+| Personal (optional)  | `appseai/{user}/{epic}/{feature}`     | its shared branch          |
+| Release (optional)   | `appseai/release/{version}`           | the base branch            |
 
-Branches are cut at EPIC or Feature level — never per story. `{feature-id}` is
-`{epic}` or `{epic}/{feature}`, matching the EPIC and Feature docs.
+**One branch per thing that ships** — the whole EPIC, or one feature. Never per story,
+and never one branch under another. The names match the handbook:
+`epics/payments/epic.md` ↔ `appseai/payments/epic`.
 
-`feature` is a reserved second segment — a user slug is never `feature`. That is what
-makes any branch name parse unambiguously back into its tier.
+Three parts = a shared branch, four parts = a personal one. `epic`, `release` and
+`feature` are reserved words. The same model for every team — no team branches.
 
-**How many tiers is your choice, and `worktree-start` asks.** It checks origin first.
-Feature branch already there → it says who else is on the feature and asks whether you
-want your own branch off it. Not there → it creates the feature branch and gives you the
-command to push it, so the rest of the team can pick it up. Two tiers (feature + user branch) is
-the usual answer; one tier — the feature branch alone, worked on directly — suits solo,
-short-lived, or documentation-only changes. Pass `tiers=1` or `tiers=2` to skip the
-question in a scripted run.
+**A personal branch only when you need one, and `worktree-start` asks.** It checks
+origin first. Shared branch already there → it says who else is on it and recommends
+your own branch off it. Not there → it creates the shared branch and gives you the
+command to push it. Working alone, you work on the shared branch itself.
 
 No skill commits or pushes — it suggests the command and you run it. No suggested push
-ever targets `main`.
+ever targets `main` or the team's base branch.
 
-PR at `eng-pr` is always **exactly one tier up**, derived from the branch name, never
-read from a file: user → feature → EPIC → `main`. That last hop is the
+PR at `eng-pr` is derived from the branch name, never read from a file: personal →
+shared → the base branch (`main` unless the team set another). That last hop is the
 final merge — `eng-pr` raises it only after confirming Gate 4, and never merges it.
+Several things released together go through `appseai/release/{version}` first.
 AzDO is optional; when used, Epic/Feature titles carry a `[{feature-id}]` prefix — see `pm-board`.
 Full rules: `appse-core/conventions/branches.md` · `appse-core/conventions/naming.md`.
 
